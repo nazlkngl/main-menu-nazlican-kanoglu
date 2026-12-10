@@ -4,7 +4,7 @@
 
 Name: Nazlican Kanoglu · Student No: [ ] · GitHub: nazlkngl
 Unity version: 6000.6.9f1
-Figma board: [link]
+Figma board: https://www.figma.com/design/R2g4Vt8uN9KdR77Yzp3ZSx/Untitled?node-id=0-1&t=i19yews1hkezeePE-1
 
 ## 1. Concept
 A 2D platform game set in a glowing forest. The player controls a small spirit, jumps between platforms and collects lights before time runs out. This milestone is a UI prototype; gameplay is simulated with test keys.
@@ -26,11 +26,11 @@ A 2D platform game set in a glowing forest. The player controls a small spirit, 
 ## 4. UI Vision
 - Feel: calm, magical and clean.
 - Inspiration: Ori and the Blind Forest (text-only menu, soft blue glow on the selected item, side tabs in options).
-- At a glance: the glow shows the selection; score, time and lives stay at the top.
+- ALSO BACKGROUND
+
 
 ## 5. Style Guide
 - Font: Alegreya Sans
-- Colours: #DBEDFF (text), #4D99FF (glow), #03050D (panels)
 - Button style: text only with a soft glow when selected
 - Reference resolution: 1920 × 1080, Match 0.5
 
@@ -65,9 +65,8 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
 - What I changed after the test:
 
 ## 10. AI Use
-Claude (Anthropic): UI scripts, the editor script that builds the screens, and the README draft.
-
+ UI scripts, the editor script that builds the screens and  for the readme structure
 ## 11. Credits & Licences
 - Alegreya Sans, SIL Open Font License: https://github.com/google/fonts/tree/main/ofl/alegreyasans
-- Background image: [source link and licence]
+- Background image: https://tr.pinterest.com/pin/992480836639529900/
 - DOTween (Demigiant): http://dotween.demigiant.com

@@ -2,7 +2,7 @@
 
 > A calm platform game about collecting lights in an ancient forest.
 
-Name: Nazlican Kanoglu · Student No: [ ] · GitHub: nazlkngl
+Name: Nazlican Kanoglu ·  240404006 · GitHub: nazlkngl
 Unity version: 6000.6.9f1
 Figma board: https://www.figma.com/design/R2g4Vt8uN9KdR77Yzp3ZSx/Untitled?node-id=0-1&t=i19yews1hkezeePE-1
 

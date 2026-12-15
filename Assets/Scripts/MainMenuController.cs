@@ -16,7 +16,7 @@ public class MainMenuController : MonoBehaviour
 
     public void Play() => DOVirtual.DelayedCall(0.25f, () => SceneManager.LoadScene("Game")).SetLink(gameObject);
     public void OpenSettings() => settings.gameObject.SetActive(true);
-    public void CloseSettings() => settings.gameObject.SetActive(false);
+    public void CloseSettings() => settings.Close();
 
     public void Quit()
     {

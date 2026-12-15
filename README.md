@@ -56,6 +56,9 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
 | 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Planned |
 | 4 | Score text | Pop | Score changes | DOPunchScale | Planned |
 | 5 | Game Over panel | Scale in + fade | Game ends | DOScale, DOFade | Planned |
+| 6 | Splash logo | Scale up + fade in | Scene start | DOScale (OutBack), DOFade | Done |
+| 7 | Splash screen | Fade to black, then Main Menu opens | Bar full | DOFade | Done |
+| 8 | Settings panel | Pop + fade in (0.3 s), faster close (0.15 s) | Open / Back / ESC | DOScale, DOFade | Done |
 
 ## 9. Playtest
 (Filled in class on 17 December.)
@@ -65,7 +68,7 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
 - What I changed after the test:
 
 ## 10. AI Use
- UI scripts, the editor script that builds the screens and  for the readme structure
+ UI scripts, the editor script that builds the screens and  for the readme structure and animmation scripts.
 ## 11. Credits & Licences
 - Alegreya Sans, SIL Open Font License: https://github.com/google/fonts/tree/main/ofl/alegreyasans
 - Background image: https://tr.pinterest.com/pin/992480836639529900/

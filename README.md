@@ -61,11 +61,9 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
 | 8 | Settings panel | Pop + fade in (0.3 s), faster close (0.15 s) | Open / Back / ESC | DOScale, DOFade | Done |
 
 ## 9. Playtest
-(Filled in class on 17 December.)
-- Tester:
-- What confused them:
-- What they liked:
-- What I changed after the test:
+
+- Tester: ecem nur burgu
+she said it  feels like ori the blind forest which is the game i ispired. she also added  the bacgkground look a bit complicated so i wil change the bacgkground.
 
 ## 10. AI Use
  UI scripts, the editor script that builds the screens and  for the readme structure and animmation scripts.

@@ -68,10 +68,10 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
   - She also said the background looks a bit complicated, so I will change the background.
 
 - Tester 2:  Belen Sanin
-  The UI feels super clean and easy to navigate, nothing feels cluttered at all. I really liked how clear the buttons and colors are—it makes the whole experience super smooth to play.
+  The UI feels super clean and easy to navigate, nothing feels cluttered at all. I really liked how clear the buttons and colors are it makes the whole experience super smooth to play
 
 - Tester 3: Ömer Efe  Harbili
- The UI is clean and easy to navigate. The visual hierarchy is clear, but some buttons and interaction feedback could be improved.
+ The UI is clean and easy to navigate. The visual hierarchy is clear but some buttons and interaction feedback could be improved
 
 ## 10. AI Use
  UI scripts, the editor script that builds the screens and  for the readme structure and animmation scripts.

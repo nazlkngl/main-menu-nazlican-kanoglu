@@ -23,6 +23,7 @@ public class ButtonJuice : MonoBehaviour, ISelectHandler, IDeselectHandler, IPoi
 
     void Punch()
     {
+        SfxPlayer.Click();
         transform.DOKill(true);
         transform.DOPunchScale(Vector3.one * 0.15f, 0.25f).SetUpdate(true);
     }

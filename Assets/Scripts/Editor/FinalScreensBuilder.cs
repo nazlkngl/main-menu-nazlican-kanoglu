@@ -96,6 +96,38 @@ public static class FinalScreensBuilder
         EditorSceneManager.SaveScene(scene);
     }
 
+    // The drawn logo sits on the old title text; the text is only switched off
+    [MenuItem("Tools/Logo/Use Drawn Logo")]
+    public static void UseLogo() => SetLogo(true);
+
+    [MenuItem("Tools/Logo/Back To Text")]
+    public static void UseText() => SetLogo(false);
+
+    static void SetLogo(bool drawn)
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        Import("UI_Logo_ForestSpirit.png", 2048, Vector4.zero);
+        SwapTitle("Splash", "LogoText", 0f, drawn);
+        SwapTitle("MainMenu", "TitleText", -40f, drawn);
+        Debug.Log(drawn ? "Drawn logo applied." : "Title text restored.");
+    }
+
+    static void SwapTitle(string sceneName, string titleName, float y, bool drawn)
+    {
+        var scene = EditorSceneManager.OpenScene("Assets/Scenes/" + sceneName + ".unity");
+        var title = GameObject.Find("Canvas").transform.Find(titleName);
+        var old = title.Find("LogoImage");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        title.GetComponent<TMP_Text>().enabled = !drawn;
+        if (drawn)
+        {
+            var logo = Piece("LogoImage", title, "UI_Logo_ForestSpirit.png", 0f, y, 1150f, 332f, 0.5f);
+            logo.GetComponent<Image>().preserveAspect = true;
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+    }
+
     // The hanging branches are separate sprites on top of the clean picture
     static void AddLeaves()
     {

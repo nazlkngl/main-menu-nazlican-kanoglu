@@ -310,6 +310,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 1440085102}
+  hoverScale: 1.2
 --- !u!114 &141984276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1527,6 +1528,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 449539845}
+  hoverScale: 1.2
 --- !u!114 &417516876
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1675,6 +1677,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 287736764}
+  hoverScale: 1.2
 --- !u!114 &436484595
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2247,6 +2250,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 1634139233}
+  hoverScale: 1.2
 --- !u!114 &459936398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2395,6 +2399,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 1250788895}
+  hoverScale: 1.2
 --- !u!114 &475995930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4509,14 +4514,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.25, g: 0.3, b: 0.45, a: 1}
+  m_Color: {r: 0.62, g: 0.66, b: 0.72, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1736886383258677154, guid: bd6d5e3d0ee2f7c4a91306df1c2bbba1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b74822555e21ad5468406bd1b03e5862, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -4547,7 +4552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 4
-  m_AspectRatio: 1.5081521
+  m_AspectRatio: 1.7777778
 --- !u!1 &1004763623
 GameObject:
   m_ObjectHideFlags: 0
@@ -5861,6 +5866,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 1263286386}
+  hoverScale: 1.2
 --- !u!114 &1273522240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6485,6 +6491,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 1938909386}
+  hoverScale: 1.2
 --- !u!114 &1435149772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7147,6 +7154,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 2017411739}
+  hoverScale: 1.2
 --- !u!114 &1562457466
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8199,6 +8207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonJuice
   glow: {fileID: 1132239456}
+  hoverScale: 1.2
 --- !u!114 &1823077818
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -73,9 +73,16 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
 - Tester 3: Ömer Efe  Harbili
  The UI is clean and easy to navigate. The visual hierarchy is clear but some buttons and interaction feedback could be improved
 
+- What I changed after the test: Buttons now grow when you hover over them, because Ömer said the button feedback could be improved.
+
 ## 10. AI Use
  UI scripts, the editor script that builds the screens and  for the readme structure and animmation scripts.
+
+- Background music (MusicForest.ogg), character, platform and icon images, and gameplay scripts were made with Claude (AI).
+
 ## 11. Credits & Licences
 - Alegreya Sans, SIL Open Font License: https://github.com/google/fonts/tree/main/ofl/alegreyasans
 - Background image: https://tr.pinterest.com/pin/992480836639529900/
 - DOTween (Demigiant): http://dotween.demigiant.com
+- Sound effects: Interface Sounds by Kenney, CC0: https://kenney.nl/assets/interface-sounds
+  (click_001, confirmation_001, maximize_007, error_006, confirmation_002, minimize_005)

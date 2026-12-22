@@ -13,7 +13,7 @@ public static class FinalScreensBuilder
     static readonly Color Pale = new Color(0.86f, 0.93f, 1f);
     static readonly Color Dark = new Color(0.12f, 0.21f, 0.38f);
     static readonly Color Blue = new Color(0.3f, 0.6f, 1f);
-    static Sprite background;
+    static readonly Color MenuTint = Color.white, SplashTint = new Color(0.45f, 0.5f, 0.6f), GameTint = new Color(0.62f, 0.66f, 0.72f);
 
     [MenuItem("Tools/Add Gameplay And Sounds")]
     public static void Build()
@@ -27,23 +27,14 @@ public static class FinalScreensBuilder
         Import("UI_Panel_Platform.png", 256, new Vector4(40, 0, 40, 0));
         Import("UI_Panel_Rounded.png", 64, new Vector4(24, 24, 24, 24));
 
-        // The main menu decides which background every screen uses
         var scene = EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
         var canvas = GameObject.Find("Canvas").transform;
-        background = canvas.Find("Background").GetComponent<Image>().sprite;
-        FitBackground(canvas);
         StyleSettings(canvas.Find("SettingsPanel"));
         AddAudio(0.5f);
         EditorSceneManager.SaveScene(scene);
 
-        scene = EditorSceneManager.OpenScene("Assets/Scenes/Splash.unity");
-        FitBackground(GameObject.Find("Canvas").transform);
-        EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
-
         scene = EditorSceneManager.OpenScene("Assets/Scenes/Game.unity");
         canvas = GameObject.Find("Canvas").transform;
-        FitBackground(canvas);
         StyleSettings(canvas.Find("SettingsPanel"));
         AddAudio(0.35f);
         AnchorHud(canvas);
@@ -51,6 +42,7 @@ public static class FinalScreensBuilder
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
 
+        ApplyBackgrounds();
         AssetDatabase.SaveAssets();
         Debug.Log("Gameplay and sounds added.");
     }
@@ -69,17 +61,72 @@ public static class FinalScreensBuilder
 
     static Sprite Load(string file) => AssetDatabase.LoadAssetAtPath<Sprite>(Art + file);
 
-    // Fills any screen shape without stretching the picture
-    static void FitBackground(Transform canvas)
+    [MenuItem("Tools/Apply Backgrounds")]
+    public static void ApplyBackgrounds()
     {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        Import("UI_Background_Menu.jpg", 2048, Vector4.zero);
+        Import("UI_Background_MenuClean.jpg", 2048, Vector4.zero);
+        Import("UI_Background_Game.jpg", 2048, Vector4.zero);
+        SetBackground("Game", "UI_Background_Game.jpg", GameTint);
+        SetBackground("Splash", "UI_Background_Menu.jpg", SplashTint);
+        SetBackground("MainMenu", "UI_Background_MenuClean.jpg", MenuTint);
+        AddLeaves();
+        Debug.Log("Backgrounds applied.");
+    }
+
+    // Fills any screen shape without stretching the picture
+    static void SetBackground(string sceneName, string file, Color tint)
+    {
+        var scene = EditorSceneManager.OpenScene("Assets/Scenes/" + sceneName + ".unity");
+        var canvas = GameObject.Find("Canvas").transform;
         var image = canvas.Find("Background").GetComponent<Image>();
-        image.sprite = background;
+        image.sprite = Load(file);
+        image.color = tint;
         image.raycastTarget = false;
         var fit = image.GetComponent<AspectRatioFitter>();
         if (fit == null) fit = image.gameObject.AddComponent<AspectRatioFitter>();
-        fit.aspectRatio = background.rect.width / background.rect.height;
+        fit.aspectRatio = image.sprite.rect.width / image.sprite.rect.height;
         fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-        EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
+
+        // Darker layer behind the menu text, so it stays readable
+        var shade = canvas.Find("Shade");
+        if (shade != null) shade.GetComponent<Image>().color = new Color(0f, 0.05f, 0.1f, 0.5f);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+    }
+
+    // The hanging branches are separate sprites on top of the clean picture
+    static void AddLeaves()
+    {
+        var scene = EditorSceneManager.GetActiveScene();
+        var parent = GameObject.Find("Canvas").transform.Find("Background");
+        for (int i = parent.childCount - 1; i >= 0; i--)
+            if (parent.GetChild(i).name.StartsWith("Leaves")) Object.DestroyImmediate(parent.GetChild(i).gameObject);
+        Leaf(parent, "LeftOuter", 0, 130, 600, 62, 1.0f, 3.6f, 0.1f);
+        Leaf(parent, "LeftInner", 110, 292, 505, 140, 1.5f, 2.9f, 0.6f);
+        Leaf(parent, "RightInner", 886, 1007, 600, 973, 1.2f, 3.2f, 0.3f);
+        Leaf(parent, "RightLeaf", 990, 1050, 156, 1035, 1.8f, 2.4f, 0.8f);
+        Leaf(parent, "RightMiddle", 999, 1147, 600, 1100, 1.3f, 3.4f, 0.7f);
+        Leaf(parent, "RightOuter", 1139, 1200, 592, 1180, 1.0f, 2.8f, 0.2f);
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+    }
+
+    // left, right, bottom and stem are pixels in the 1200 x 600 picture; the sprite starts 12 px above it
+    static void Leaf(Transform parent, string name, float left, float right, float bottom, float stem, float angle, float duration, float offset)
+    {
+        string file = "UI_Sprite_Leaves" + name + ".png";
+        Import(file, 2048, Vector4.zero);
+        var rt = Piece("Leaves" + name, parent, file, 0f, 0f, 0f, 0f, 1f);
+        rt.pivot = new Vector2((stem - left) / (right - left), bottom / (bottom + 12f));
+        rt.anchorMin = new Vector2(left / 1200f, 1f - bottom / 600f);
+        rt.anchorMax = new Vector2(right / 1200f, 1f + 12f / 600f);
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        var sway = rt.gameObject.AddComponent<LeafSway>();
+        sway.angle = angle;
+        sway.duration = duration;
+        sway.startOffset = offset;
     }
 
     static void Anchor(Transform t, float ax, float ay, float x, float y)

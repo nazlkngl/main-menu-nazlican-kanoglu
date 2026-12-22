@@ -28,7 +28,7 @@ public class GameHud : MonoBehaviour
         if (ended) return;
         score++;
         scoreText.transform.DOKill(true);
-        scoreText.transform.DOPunchScale(Vector3.one * 0.35f, 0.3f);
+        scoreText.transform.DOPunchScale(Vector3.one * 0.35f, 0.3f).SetLink(scoreText.gameObject);
         Refresh();
         if (score >= targetScore) End(true);
     }

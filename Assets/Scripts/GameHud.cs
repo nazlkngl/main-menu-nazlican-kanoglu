@@ -6,6 +6,7 @@ public class GameHud : MonoBehaviour
 {
     public TMP_Text scoreText, timeText, livesText;
     public GameOverPanel gameOver;
+    public HitEffect hitEffect;
     public int targetScore = 20;
     public float timeLeft = 90f;
     int score, lives = 3;
@@ -41,6 +42,7 @@ public class GameHud : MonoBehaviour
         lives--;
         SfxPlayer.Hurt();
         Pop(livesText);
+        if (hitEffect != null) hitEffect.Play();
         Refresh();
         if (lives <= 0) End(false);
     }

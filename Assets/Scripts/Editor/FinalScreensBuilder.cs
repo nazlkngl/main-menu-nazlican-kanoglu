@@ -42,6 +42,7 @@ public static class FinalScreensBuilder
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
 
+        AddHitEffect();
         ApplyBackgrounds();
         AssetDatabase.SaveAssets();
         Debug.Log("Gameplay and sounds added.");
@@ -142,6 +143,43 @@ public static class FinalScreensBuilder
         QualitySettings.SetQualityLevel(2);
         PlayerPrefs.SetInt("quality", 2);
         PlayerPrefs.Save();
+    }
+
+    [MenuItem("Tools/Add Hit Effect")]
+    public static void AddHitEffect()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        var scene = EditorSceneManager.OpenScene("Assets/Scenes/Game.unity");
+        var canvas = GameObject.Find("Canvas").transform;
+        var field = (RectTransform)canvas.Find("PlayField");
+        var hud = GameObject.Find("GameHud").GetComponent<GameHud>();
+
+        var old = canvas.Find("RedFlash");
+        if (old != null) Object.DestroyImmediate(old.gameObject);
+        var flash = Piece("RedFlash", canvas, null, 0f, 0f, 0f, 0f, 0.5f);
+        flash.anchorMin = Vector2.zero;
+        flash.anchorMax = Vector2.one;
+        flash.SetSiblingIndex(field.GetSiblingIndex() + 1);
+        var image = flash.gameObject.AddComponent<Image>();
+        image.color = Color.clear;
+        image.raycastTarget = false;
+
+        var hit = hud.GetComponent<HitEffect>();
+        if (hit == null) hit = hud.gameObject.AddComponent<HitEffect>();
+        hit.playField = field;
+        hit.redFlash = image;
+        hit.spirit = field.Find("Spirit/SpiritImage").GetComponent<Image>();
+        hud.hitEffect = hit;
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("Hit effect added.");
+    }
+
+    [MenuItem("Tools/Test Hit")]
+    public static void TestHit()
+    {
+        var hud = Object.FindAnyObjectByType<GameHud>();
+        if (Application.isPlaying && hud != null) hud.LoseLife();
     }
 
     // Shows the win screen at once, only while the game is playing

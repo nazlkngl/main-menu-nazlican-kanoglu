@@ -20,11 +20,10 @@ Final version: the game is now fully playable. Falling shadows take a life when 
 ## 3. Controls
 | Key / Input | Action |
 |---|---|
-| A / D | Move (planned) |
-| Space | Jump (planned) |
+| A / D | Move |
+| Space | Jump |
 | ESC | Pause / Back |
 | Arrows, W / S + Enter | Navigate and select |
-| C / H | Test: collect / take damage |
 
 ## 4. UI Vision
 - Feel: calm, magical and clean.
@@ -47,21 +46,21 @@ Video/ Nazlican-Kanoglu-Gameplay.mp4
 ## 7. Screen List
 | # | Screen | What's on it | Goes to | Status |
 |---|---|---|---|---|
-| 1 | Splash | Title, loading bar | Main Menu (auto) | Planned |
-| 2 | Main Menu | Title, Start, Options, Exit | Game, Settings | Planned |
-| 3 | Settings | Volume, music, quality, controls tab, Back | Main Menu / Pause | Planned |
-| 4 | Game HUD | Score, time, lives, Pause | Pause, Game Over | Planned |
-| 5 | Pause | Resume, Options, Main Menu | Game, Settings, Main Menu | Planned |
-| 6 | Game Over / Win | Result, score, Restart, Main Menu | Game, Main Menu | Planned |
+| 1 | Splash | Title, loading bar | Main Menu (auto) | Done |
+| 2 | Main Menu | Title, Start, Options, Exit | Game, Settings | Done |
+| 3 | Settings | Volume, music, quality, controls tab, Back | Main Menu / Pause | Done |
+| 4 | Game HUD | Score, time, lives, Pause | Pause, Game Over | Done |
+| 5 | Pause | Resume, Options, Main Menu | Game, Settings, Main Menu | Done |
+| 6 | Game Over / Win | Result, score, Restart, Main Menu | Game, Main Menu | Done |
 
 ## 8. Juice List
 | # | Where | Effect | Trigger | DOTween | Status |
 |---|---|---|---|---|---|
-| 1 | Buttons | Punch scale | Click | DOPunchScale | Planned |
-| 2 | Title | Breathing | Loop | DOScale + Yoyo | Planned |
-| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Planned |
-| 4 | Score text | Pop | Score changes | DOPunchScale | Planned |
-| 5 | Game Over panel | Scale in + fade | Game ends | DOScale, DOFade | Planned |
+| 1 | Buttons | Punch scale | Click | DOPunchScale | Done |
+| 2 | Title | Breathing | Loop | DOScale + Yoyo | Done |
+| 3 | Splash bar | Fill, then punch | Scene start | DOFillAmount, DOPunchScale | Done |
+| 4 | Score text | Pop | Score changes | DOPunchScale | Done |
+| 5 | Game Over panel | Scale in + fade | Game ends | DOScale, DOFade | Done |
 | 6 | Splash logo | Scale up + fade in | Scene start | DOScale (OutBack), DOFade | Done |
 | 7 | Splash screen | Fade to black, then Main Menu opens | Bar full | DOFade | Done |
 | 8 | Settings panel | Pop + fade in (0.3 s), faster close (0.15 s) | Open / Back / ESC | DOScale, DOFade | Done |
@@ -86,7 +85,7 @@ Video/ Nazlican-Kanoglu-Gameplay.mp4
  The UI is clean and easy to navigate. The visual hierarchy is clear but some buttons and interaction feedback could be improved
 
 - What I changed after the test: Buttons now grow when player get the mouse icon over the button because Ömer said the button feedback could be improved.
-- I also changed the main menu and in-game backgrounds, because Ecem said the background was complicated.
+- I also changed the main menu and in game backgrounds, because Ecem said the background was complicated.
 
 ## 10. AI Use
  UI scripts, the editor script that builds the screens and  for the readme structure and animmation scripts.

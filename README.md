@@ -7,7 +7,7 @@ Unity version: 6000.6.9f1
 Figma board: https://www.figma.com/design/R2g4Vt8uN9KdR77Yzp3ZSx/Untitled?node-id=0-1&t=i19yews1hkezeePE-1
 
 ## 1. Concept
-A 2D platform game set in a glowing forest. The player controls a small spirit, jumps between platforms and collects lights before time runs out. This milestone is a UI prototype; gameplay is simulated with test keys.
+A 2D platform game set in a glowing forest. The player controls a small spirit jumps between platforms and collects lights before time runs out. This milestone is a UI prototype gameplay is simulated with test keys.
 
 ## 2. Core Mechanic
 - The player: moves left/right, jumps and collects lights
@@ -25,7 +25,7 @@ A 2D platform game set in a glowing forest. The player controls a small spirit, 
 
 ## 4. UI Vision
 - Feel: calm, magical and clean.
-- Inspiration: Ori and the Blind Forest (text-only menu, soft blue glow on the selected item, side tabs in options).
+- Inspiration: Ori and the Blind Forest (text only menu, soft blue glow on the selected item, side tabs in options).
 - ALSO BACKGROUND
 
 
@@ -64,25 +64,28 @@ Scenes in build order: 0 Splash · 1 MainMenu · 2 Game
 
 
 - Tester 1: Ecem Nur Burgu
-  - She said it feels like Ori and the Blind Forest, which is the game I was inspired by.
-  - She also said the background looks a bit complicated, so I will change the background.
+  -she said it feels like Ori and the Blind Forest which is the game I was inspired by.
+  - She also said the background looks a bit complicated so I will change the background.
 
-- Tester 2:  Belen Sanin
-  The UI feels super clean and easy to navigate, nothing feels cluttered at all. I really liked how clear the buttons and colors are it makes the whole experience super smooth to play
+- Tester 2:  Belensu Sanin
+ - She said buttons  feels juicy and fluent
 
 - Tester 3: Ömer Efe  Harbili
  The UI is clean and easy to navigate. The visual hierarchy is clear but some buttons and interaction feedback could be improved
 
-- What I changed after the test: Buttons now grow when you hover over them, because Ömer said the button feedback could be improved.
+- What I changed after the test: Buttons now grow when player get the mouse icon over the button because Ömer said the button feedback could be improved.
 
 ## 10. AI Use
  UI scripts, the editor script that builds the screens and  for the readme structure and animmation scripts.
+ (main menu leaf animation and in game animation.) for the structure of the Read me document.
 
 - Background music (MusicForest.ogg), character, platform and icon images, and gameplay scripts were made with Claude (AI).
 
 ## 11. Credits & Licences
 - Alegreya Sans, SIL Open Font License: https://github.com/google/fonts/tree/main/ofl/alegreyasans
-- Background image: https://tr.pinterest.com/pin/992480836639529900/
+- Background image:
+- Main menu background: https://tr.pinterest.com/pin/526780487660153101/
+- In game background: https://tr.pinterest.com/pin/515169644869871594/
 - DOTween (Demigiant): http://dotween.demigiant.com
 - Sound effects: Interface Sounds by Kenney, CC0: https://kenney.nl/assets/interface-sounds
   (click_001, confirmation_001, maximize_007, error_006, confirmation_002, minimize_005)

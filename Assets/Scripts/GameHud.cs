@@ -18,7 +18,10 @@ public class GameHud : MonoBehaviour
     void Update()
     {
         if (ended || Time.timeScale == 0f) return;
+        int before = Mathf.CeilToInt(timeLeft);
         timeLeft -= Time.deltaTime;
+        // The last 10 seconds tick visibly
+        if (timeLeft <= 10f && Mathf.CeilToInt(timeLeft) != before) Pop(timeText);
         if (timeLeft <= 0f) End(false);
         Refresh();
     }
@@ -27,8 +30,7 @@ public class GameHud : MonoBehaviour
     {
         if (ended) return;
         score++;
-        scoreText.transform.DOKill(true);
-        scoreText.transform.DOPunchScale(Vector3.one * 0.35f, 0.3f).SetLink(scoreText.gameObject);
+        Pop(scoreText);
         Refresh();
         if (score >= targetScore) End(true);
     }
@@ -38,8 +40,15 @@ public class GameHud : MonoBehaviour
         if (ended) return;
         lives--;
         SfxPlayer.Hurt();
+        Pop(livesText);
         Refresh();
         if (lives <= 0) End(false);
+    }
+
+    void Pop(TMP_Text text)
+    {
+        text.transform.DOKill(true);
+        text.transform.DOPunchScale(Vector3.one * 0.35f, 0.3f).SetLink(text.gameObject);
     }
 
     void Refresh()

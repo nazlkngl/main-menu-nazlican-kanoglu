@@ -96,6 +96,63 @@ public static class FinalScreensBuilder
         EditorSceneManager.SaveScene(scene);
     }
 
+    // File names without spaces, clear camera name, three quality levels
+    [MenuItem("Tools/Clean Up Project")]
+    public static void CleanUp()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        AssetDatabase.RenameAsset(Art + "UI_Background_Forest 1.jpg", "UI_Background_ForestNight");
+        AssetDatabase.MoveAsset("Assets/nazlican kanoglu ui design homework.unity", "Assets/Scenes/OldMainMenu.unity");
+
+        var scene = EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
+        var cam = GameObject.Find("Main Camera");
+        if (cam != null)
+        {
+            cam.name = "MainCamera";
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        AddQualityLevels();
+        AssetDatabase.SaveAssets();
+        Debug.Log("Clean up done. Quality levels: " + string.Join(", ", QualitySettings.names));
+    }
+
+    static void AddQualityLevels()
+    {
+        var file = new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/QualitySettings.asset")[0]);
+        var levels = file.FindProperty("m_QualitySettings");
+        if (levels.arraySize != 2) return;
+        levels.InsertArrayElementAtIndex(1);
+        var pipeline = levels.GetArrayElementAtIndex(2).FindPropertyRelative("customRenderPipeline").objectReferenceValue;
+        levels.GetArrayElementAtIndex(1).FindPropertyRelative("customRenderPipeline").objectReferenceValue = pipeline;
+        var names = new[] { "Low", "Medium", "High" };
+        for (int i = 0; i < 3; i++)
+        {
+            levels.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue = names[i];
+            levels.GetArrayElementAtIndex(i).FindPropertyRelative("excludedTargetPlatforms").ClearArray();
+        }
+        var defaults = file.FindProperty("m_PerPlatformDefaultQuality");
+        for (int i = 0; i < defaults.arraySize; i++)
+        {
+            var pair = defaults.GetArrayElementAtIndex(i);
+            if (pair.FindPropertyRelative("first").stringValue == "Standalone") pair.FindPropertyRelative("second").intValue = 2;
+        }
+        file.ApplyModifiedPropertiesWithoutUndo();
+        QualitySettings.SetQualityLevel(2);
+        PlayerPrefs.SetInt("quality", 2);
+        PlayerPrefs.Save();
+    }
+
+    // Shows the win screen at once, only while the game is playing
+    [MenuItem("Tools/Test Win Screen")]
+    public static void TestWin()
+    {
+        var hud = Object.FindAnyObjectByType<GameHud>();
+        if (!Application.isPlaying || hud == null) return;
+        while (hud.IsPlaying) hud.AddScore();
+    }
+
     // The drawn logo sits on the old title text; the text is only switched off
     [MenuItem("Tools/Logo/Use Drawn Logo")]
     public static void UseLogo() => SetLogo(true);
